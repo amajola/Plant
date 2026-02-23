@@ -1,6 +1,12 @@
 import { type NeonHttpDatabase } from "drizzle-orm/neon-http";
 import { seed } from "drizzle-seed";
 import { locationSchema as location } from "./schema/location.schema";
+<<<<<<< ours
+import { plantSchema as plant } from "./schema/plant.schema";
+import { plantTagSchema as tag } from "./schema/plant_tags";
+import { PLANT_NAMES, SPECIES, BIOS, COMMON_PLANT_TAGS } from "./seed_data";
+||||||| ancestor
+=======
 import { plantSchema as plant } from "./schema/plant.schema";
 import type { NewPlant } from "./schema/plant.schema";
 
@@ -46,8 +52,86 @@ const PLANTS = [
   { name: "Haworthia", species: "Haworthiopsis attenuata", bio: "A small, slow-growing succulent with white-banded, fleshy leaves arranged in a tidy rosette, well-suited to low light and minimal watering." },
   { name: "Bunny Ears Cactus", species: "Opuntia microdasys", bio: "A charming cactus with flat, oval pads covered in soft-looking tufts of tiny spines, thriving in full sun and very dry conditions." },
 ];
+>>>>>>> theirs
 
 export async function seedDatabase(db: NeonHttpDatabase) {
+<<<<<<< ours
+  await seed(db, { location, plant, tag }).refine((functions) => ({
+    tag: {
+      count: 10,
+      columns: {
+        name: functions.valuesFromArray({ values: COMMON_PLANT_TAGS }),
+      },
+    },
+    plant: {
+      count: 40,
+      columns: {
+        name: functions.valuesFromArray({ values: PLANT_NAMES }),
+        species: functions.valuesFromArray({ values: SPECIES }),
+        bio: functions.valuesFromArray({ values: BIOS }),
+        status: functions.valuesFromArray({
+          values: [...plant.status.enumValues],
+        }),
+        pot_type: functions.valuesFromArray({
+          values: [...plant.pot_type.enumValues],
+        }),
+        soil_type: functions.valuesFromArray({
+          values: [...plant.soil_type.enumValues],
+        }),
+        pot_size: functions.int({ minValue: 4, maxValue: 30 }),
+        height: functions.int({ minValue: 5, maxValue: 200 }),
+        spread: functions.int({ minValue: 5, maxValue: 100 }),
+      },
+    },
+    location: {
+      count: 10,
+      columns: {
+        indoor_outdoor: functions.valuesFromArray({
+          values: [...location.indoor_outdoor.enumValues],
+        }),
+        light_direction: functions.valuesFromArray({
+          values: [...location.light_direction.enumValues],
+        }),
+        light_type: functions.valuesFromArray({
+          values: [...location.light_type.enumValues],
+        }),
+        window_proximity: functions.int({ maxValue: 100, minValue: 0 }),
+        notes: functions.loremIpsum({ sentencesCount: 1 }),
+        light_value: functions.valuesFromArray({
+          values: [...location.light_value.enumValues],
+        }),
+      },
+    },
+||||||| ancestor
+  const existing = await db.select().from(location).limit(1);
+
+  if (existing.length > 0) {
+    console.log("Location data already seeded. Skipping.");
+    return;
+  }
+
+  console.log("Seeding location data...");
+  await seed(db, { location }, { count: 6 }).refine((functions) => ({
+    location: {
+      count: 10,
+      columns: {
+        indoor_outdoor: functions.valuesFromArray({
+          values: [...location.indoor_outdoor.enumValues],
+        }),
+        light_direction: functions.valuesFromArray({
+          values: [...location.light_direction.enumValues],
+        }),
+        light_type: functions.valuesFromArray({
+          values: [...location.light_type.enumValues],
+        }),
+        window_proximity: functions.int({ maxValue: 100, minValue: 0.05 }),
+        notes: functions.loremIpsum({ sentencesCount: 1 }),
+        light_value: functions.valuesFromArray({
+          values: [...location.light_value.enumValues],
+        }),
+      },
+    },
+=======
   const existingLocations = await db.select().from(location).limit(1);
   const existingPlants = await db.select().from(plant).limit(1);
 
@@ -122,8 +206,14 @@ export async function seedDatabase(db: NeonHttpDatabase) {
     soil_type: pick(soilTypes),
     hero_photo_url: pick(photoUrls),
     location_id: pick(locationIds),
+>>>>>>> theirs
   }));
+<<<<<<< ours
+
+||||||| ancestor
+=======
 
   await db.insert(plant).values(rows);
+>>>>>>> theirs
   console.log("Seeding complete.");
 }
