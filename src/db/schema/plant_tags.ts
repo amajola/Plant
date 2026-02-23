@@ -2,6 +2,7 @@ import {
   check,
   integer,
   pgTable,
+  primaryKey,
   timestamp,
   uniqueIndex,
   varchar,
@@ -25,4 +26,17 @@ export const plantTagSchema = pgTable(
     // This will come once we have BetterAuth
     // uniqueIndex("unique_tag_per_user").on(table.name, table.username)
   ],
+);
+
+export const plantTagJunctionSchema = pgTable(
+  "plant_tag_junction",
+  {
+    plant_id: integer("plant_id")
+      .references(() => plantSchema.id, { onDelete: "cascade" })
+      .notNull(),
+    tag_id: integer("tag_id")
+      .references(() => plantTagSchema.id, { onDelete: "cascade" })
+      .notNull(),
+  },
+  (table) => [primaryKey({ columns: [table.plant_id, table.tag_id] })],
 );
