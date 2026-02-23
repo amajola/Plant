@@ -2,7 +2,10 @@ import { type NeonHttpDatabase } from "drizzle-orm/neon-http";
 import { seed } from "drizzle-seed";
 import { locationSchema as location } from "./schema/location.schema";
 import { plantSchema as plant } from "./schema/plant.schema";
-import { plantTagSchema as tag } from "./schema/plant_tags";
+import {
+  plantTagSchema as tag,
+  plantTagJunctionSchema as junction,
+} from "./schema/plant_tags.schema";
 import { PLANT_NAMES, SPECIES, BIOS, COMMON_PLANT_TAGS } from "./seed_data";
 
 export async function seedDatabase(db: NeonHttpDatabase) {
@@ -54,5 +57,37 @@ export async function seedDatabase(db: NeonHttpDatabase) {
     },
   }));
 
-  console.log("Seeding complete.");
+  // Seed the junction table to create plant-tag relationships
+  console.log("Creating plant-tag relationships...");
+
+  // Get all plants and tags from the database
+  const plants = await db.select({ id: plant.id }).from(plant);
+  const tags = await db.select({ id: tag.id }).from(tag);
+
+  // Create random plant-tag relationships
+  // Each plant gets 1-4 random tags
+  const junctionData = [];
+
+  for (const p of plants) {
+    // Random number of tags per plant (1-4)
+    const numTags = Math.floor(Math.random() * 4) + 1;
+
+    // Shuffle tags and pick the first numTags
+    const shuffledTags = [...tags].sort(() => Math.random() - 0.5);
+    const selectedTags = shuffledTags.slice(0, numTags);
+
+    for (const t of selectedTags) {
+      junctionData.push({
+        plant_id: p.id,
+        tag_id: t.id,
+      });
+    }
+  }
+
+  // Insert all junction relationships
+  await db.insert(junction).values(junctionData);
+
+  console.log(
+    `Seeding complete. Created ${junctionData.length} plant-tag relationships.`,
+  );
 }
