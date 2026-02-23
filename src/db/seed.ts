@@ -9,6 +9,15 @@ import {
 import { PLANT_NAMES, SPECIES, BIOS, COMMON_PLANT_TAGS } from "./seed_data";
 
 export async function seedDatabase(db: NeonHttpDatabase) {
+  // Check if data already exists to prevent duplicate seeding
+  const existingTags = await db.select().from(tag).limit(1);
+  if (existingTags.length > 0) {
+    console.log("Database already seeded. Skipping.");
+    return;
+  }
+
+  console.log("Seeding database...");
+
   await seed(db, { location, plant, tag }).refine((functions) => ({
     tag: {
       count: 10,
@@ -72,8 +81,12 @@ export async function seedDatabase(db: NeonHttpDatabase) {
     // Random number of tags per plant (1-4)
     const numTags = Math.floor(Math.random() * 4) + 1;
 
-    // Shuffle tags and pick the first numTags
-    const shuffledTags = [...tags].sort(() => Math.random() - 0.5);
+    // Shuffle tags using Fisher-Yates algorithm for proper randomization
+    const shuffledTags = [...tags];
+    for (let i = shuffledTags.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledTags[i], shuffledTags[j]] = [shuffledTags[j], shuffledTags[i]];
+    }
     const selectedTags = shuffledTags.slice(0, numTags);
 
     for (const t of selectedTags) {
