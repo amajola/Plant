@@ -85,7 +85,7 @@ export async function seedDatabase(db: NeonHttpDatabase) {
     const shuffledTags = [...tags];
     for (let i = shuffledTags.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [shuffledTags[i], shuffledTags[j]] = [shuffledTags[j], shuffledTags[i]];
+      [shuffledTags[i], shuffledTags[j]] = [shuffledTags[j]!, shuffledTags[i]!];
     }
     const selectedTags = shuffledTags.slice(0, numTags);
 
