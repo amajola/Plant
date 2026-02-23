@@ -1,28 +1,26 @@
-import { relations } from "drizzle-orm";
+import { defineRelations } from "drizzle-orm";
 import { plantSchema } from "../plant.schema";
 import { plantTagSchema, plantTagJunctionSchema } from "../plant_tags.schema";
 
 // Relations for plantSchema
-export const plantRelations = relations(plantSchema, ({ many }) => ({
-  plantTags: many(plantTagJunctionSchema),
-}));
-
-// Relations for plantTagSchema
-export const plantTagRelations = relations(plantTagSchema, ({ many }) => ({
-  plantTags: many(plantTagJunctionSchema),
-}));
-
-// Relations for plantTagJunctionSchema
-export const plantTagJunctionRelations = relations(
-  plantTagJunctionSchema,
-  ({ one }) => ({
-    plant: one(plantSchema, {
-      fields: [plantTagJunctionSchema.plant_id],
-      references: [plantSchema.id],
-    }),
-    tag: one(plantTagSchema, {
-      fields: [plantTagJunctionSchema.tag_id],
-      references: [plantTagSchema.id],
-    }),
+export const plantTagRelations = defineRelations(
+  { plantSchema, plantTagSchema, plantTagJunctionSchema },
+  (relation) => ({
+    plantSchema: {
+      plantTags: relation.many.plantTagJunctionSchema(),
+    },
+    plantTagSchema: {
+      plantTags: relation.many.plantTagJunctionSchema(),
+    },
+    plantTagJunctionSchema: {
+      plant: relation.one.plantSchema({
+        from: relation.plantTagJunctionSchema.plant_id,
+        to: relation.plantSchema.id,
+      }),
+      tag: relation.one.plantTagSchema({
+        from: relation.plantTagJunctionSchema.tag_id,
+        to: relation.plantTagSchema.id,
+      }),
+    },
   }),
 );
