@@ -168,14 +168,29 @@ export const PESTICIDE_REASONS = [
   "Recurring pest issue",
 ];
 
-export const POT_TYPES = ["terracotta", "plastic", "ceramic", "fabric", "glass"];
+export const POT_TYPES = [
+  "terracotta",
+  "ceramic",
+  "plastic",
+  "fabric",
+  "hanging",
+  "self_watering",
+  "glass",
+  "wood",
+  "metal",
+  "concrete",
+  "other",
+];
 
 export const SOIL_TYPES = [
-  "well-draining mix",
-  "peat-based mix",
-  "cactus mix",
-  "aroid mix",
-  "orchid bark mix",
+  "potting_mix",
+  "cactus_succulent",
+  "orchid_mix",
+  "peat_based",
+  "coconut_coir",
+  "water",
+  "hydroponic",
+  "custom",
 ];
 
 export const RELOCATION_REASONS = [

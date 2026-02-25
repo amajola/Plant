@@ -94,6 +94,7 @@ export async function seedDatabase(db: NeonHttpDatabase) {
   // Get all plants and tags from the database
   const plants = await db.select({ id: plant.id }).from(plant);
   const tags = await db.select({ id: tag.id }).from(tag);
+  const locations = await db.select({ id: location.id }).from(location);
 
   // Create random plant-tag relationships
   // Each plant gets 1-4 random tags
@@ -134,7 +135,7 @@ export async function seedDatabase(db: NeonHttpDatabase) {
   const eventTypes: NonNullable<PlantEvent["event_type"]>[] = [
     "watering_event",
     "relocation_event",
-    "fertilizing_event",
+    "pesticide_event",
     "pesticide_event",
     "pruning_event",
     "repotting_event",
@@ -156,13 +157,19 @@ export async function seedDatabase(db: NeonHttpDatabase) {
           event = { amount: randInt(50, 500), water_type: pick(WATER_TYPES) };
           break;
         case "relocation_event":
+          const fromLocation = pick(locations).id;
+          let toLocation = pick(locations).id;
+          // Ensure from and to locations are different
+          while (toLocation === fromLocation && locations.length > 1) {
+            toLocation = pick(locations).id;
+          }
           event = {
-            from_location_id: String(randInt(1, 10)),
-            to_location_id: String(randInt(1, 10)),
+            from_location_id: fromLocation,
+            to_location_id: toLocation,
             reason: pick(RELOCATION_REASONS),
           };
           break;
-        case "fertilizing_event":
+        case "fertiliser_event":
           event = {
             fertiliser_name: pick(FERTILISER_NAMES),
             amount: randInt(5, 50),
