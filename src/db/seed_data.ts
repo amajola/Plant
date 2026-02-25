@@ -127,6 +127,105 @@ export const BIOS = [
   "A charming cactus with flat, oval pads covered in soft-looking tufts of tiny spines, thriving in full sun and very dry conditions.",
 ];
 
+export const WATER_TYPES = ["tap", "filtered", "rainwater", "distilled"];
+
+export const FERTILISER_NAMES = [
+  "Miracle-Gro All Purpose",
+  "Osmocote Slow Release",
+  "Seaweed Extract",
+  "Fish Emulsion",
+  "Worm Castings",
+];
+
+export const PESTICIDE_PRODUCTS = [
+  "Neem Oil",
+  "Insecticidal Soap",
+  "Pyrethrin Spray",
+  "Diatomaceous Earth",
+];
+
+export const TARGET_PESTS = [
+  "spider mites",
+  "fungus gnats",
+  "mealybugs",
+  "scale insects",
+  "aphids",
+  "thrips",
+];
+
+export const APPLICATION_METHODS = ["spray", "soil drench", "wipe down"];
+
+export const PRUNING_REASONS = [
+  "Removed dead leaves",
+  "Shape maintenance",
+  "Removed yellowing stems",
+  "Cut back leggy growth",
+];
+
+export const PESTICIDE_REASONS = [
+  "Preventative treatment",
+  "Active infestation",
+  "Recurring pest issue",
+];
+
+export const POT_TYPES = [
+  "terracotta",
+  "ceramic",
+  "plastic",
+  "fabric",
+  "hanging",
+  "self_watering",
+  "glass",
+  "wood",
+  "metal",
+  "concrete",
+  "other",
+];
+
+export const SOIL_TYPES = [
+  "potting_mix",
+  "cactus_succulent",
+  "orchid_mix",
+  "peat_based",
+  "coconut_coir",
+  "water",
+  "hydroponic",
+  "custom",
+];
+
+export const RELOCATION_REASONS = [
+  "Better light conditions",
+  "Temperature regulation",
+  "Aesthetic rearrangement",
+  "Away from drafts",
+  "Closer to humidity source",
+];
+
+export const EVENT_NOTES = [
+  "Plant is looking healthy overall.",
+  "Noticed some yellowing on lower leaves.",
+  "Soil was very dry before this.",
+  "Leaves starting to perk up after treatment.",
+  "Will monitor for the next few days.",
+  "Growth has been slower than usual lately.",
+  "Checked for pests — none found.",
+  "Root system looks good after inspection.",
+  "Some leaf curl noticed — keeping an eye on it.",
+  "Plant responded well last time.",
+  null,
+  null,
+  null,
+];
+
+export const CUSTOM_EVENT_TITLES = [
+  "Cleaned leaves",
+  "Checked roots",
+  "Propagated cutting",
+  "Treated with hydrogen peroxide",
+  "Staked stem",
+  "Misted foliage",
+];
+
 export const COMMON_PLANT_TAGS = [
   "propagation",
   "gift",
